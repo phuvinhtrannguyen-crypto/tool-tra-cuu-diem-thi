@@ -1,0 +1,34 @@
+# Environment variables & Credentials
+.env
+service_account.json
+*.json
+
+# Python virtual environment & cache
+.venv/
+venv/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Generated Captcha images & Chrome profiles
+captcha/*.png
+!captcha/.gitkeep
+chrome_reader_profile*
+chrome_turnstile_profile*
+
+# Data logs & exports
+*.csv
+*.xls
+*.xlsx
+*.docx
+lookup_raw_log.csv
+failed_sbd.csv
+sheet_public_export.csv
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

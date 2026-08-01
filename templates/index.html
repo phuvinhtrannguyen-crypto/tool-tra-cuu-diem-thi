@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Tra Cứu Điểm THPT 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <h1>Tra Cứu Điểm THPT 2026</h1>
+          <p>Hệ thống tự động giải CAPTCHA & Quản lý Proxy xoay IP</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot"></span>
+          <span class="status-text" id="statusText">SẴN SÀNG</span>
+        </div>
+
+        <button id="btnRun" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Khởi Chạy</span>
+        </button>
+
+        <button id="btnStop" class="btn btn-danger" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12"></rect></svg>
+          <span>Dừng</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon purple">📊</div>
+        <div class="stat-info">
+          <span class="stat-label">Tổng đã xử lý</span>
+          <span class="stat-value" id="statProcessed">0</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+          <span class="stat-label">Thành công</span>
+          <span class="stat-value" id="statSuccess">0</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon red">⚠️</div>
+        <div class="stat-info">
+          <span class="stat-label">Thất bại / Lỗi</span>
+          <span class="stat-value" id="statFailed">0</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon blue">⏱️</div>
+        <div class="stat-info">
+          <span class="stat-label">Thời gian chạy</span>
+          <span class="stat-value" id="statElapsed">0s</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <main class="main-content">
+      <!-- Config Panels -->
+      <div class="config-section card">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="tab-general">⚙️ Cấu Hình Chung</button>
+          <button class="tab-btn" data-tab="tab-captcha">🔐 Giải CAPTCHA</button>
+          <button class="tab-btn" data-tab="tab-proxy">🌐 Proxy & Xoay IP</button>
+        </div>
+
+        <form id="configForm" class="tabs-body">
+          <!-- Tab General -->
+          <div class="tab-content active" id="tab-general">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="GOOGLE_SHEET_ID">Google Sheet ID</label>
+                <input type="text" id="GOOGLE_SHEET_ID" name="sheet_id" placeholder="ID của file Google Sheet...">
+              </div>
+
+              <div class="form-group">
+                <label for="GOOGLE_WORKSHEET_NAME">Tên Sheet (Worksheet)</label>
+                <input type="text" id="GOOGLE_WORKSHEET_NAME" name="worksheet" placeholder="Để trống nếu lấy Sheet1...">
+              </div>
+
+              <div class="form-group span-2">
+                <label for="LOOKUP_URL">Trang Tra Cứu (Lookup URL)</label>
+                <input type="text" id="LOOKUP_URL" name="lookup_url" placeholder="https://tracuudiem2026.tayninh.edu.vn">
+              </div>
+
+              <div class="form-group">
+                <label for="provider">Provider Tra Cứu</label>
+                <select id="provider" name="provider">
+                  <option value="auto">Tự động (Auto)</option>
+                  <option value="tayninh">Tây Ninh</option>
+                  <option value="baochinhphu">Báo Chính Phủ</option>
+                  <option value="browser">Browser Reader Mode</option>
+                  <option value="manual">Manual CLI</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="limit">Số lượng dòng giới hạn</label>
+                <input type="number" id="limit" name="limit" placeholder="Ví dụ: 50 (để trống = tất cả)">
+              </div>
+
+              <div class="form-group">
+                <label for="start_sbd">Bắt đầu từ SBD</label>
+                <input type="text" id="start_sbd" name="start_sbd" placeholder="Ví dụ: 80006200">
+              </div>
+
+              <div class="form-group">
+                <label for="delay">Delay giữa các request (giây)</label>
+                <input type="number" step="0.1" id="delay" name="delay" placeholder="1.5">
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="skip_filled" name="skip_filled" checked>
+                <span class="checkmark"></span>
+                <span>Bỏ qua các dòng đã có điểm</span>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="dry_run" name="dry_run">
+                <span class="checkmark"></span>
+                <span>Dry-run (Chỉ in kết quả, không ghi vào Sheet)</span>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="allow_insecure_ssl" name="allow_insecure_ssl">
+                <span class="checkmark"></span>
+                <span>Bỏ qua xác minh SSL</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tab CAPTCHA -->
+          <div class="tab-content" id="tab-captcha">
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label for="CAPTCHA_SOLVER">Hệ Thống Giải CAPTCHA</label>
+                <select id="CAPTCHA_SOLVER" name="captcha_solver">
+                  <option value="manual">Nhập Tay (Manual Terminal)</option>
+                  <option value="local_ocr">Local OCR Solver (Miễn Phí 100% - Offline)</option>
+                  <option value="2captcha">2Captcha API</option>
+                  <option value="yescaptcha">YesCaptcha API</option>
+                  <option value="turnstile_local">Turnstile Local Solver (Miễn Phí - Trình duyệt headless)</option>
+                </select>
+              </div>
+
+              <div class="form-group span-2">
+                <label for="TWOCAPTCHA_API_KEY">2Captcha API Key</label>
+                <input type="password" id="TWOCAPTCHA_API_KEY" name="twocaptcha_key" placeholder="Nhập API Key 2Captcha...">
+              </div>
+
+              <div class="form-group span-2">
+                <label for="YESCAPTCHA_CLIENT_KEY">YesCaptcha Client Key</label>
+                <input type="password" id="YESCAPTCHA_CLIENT_KEY" name="yescaptcha_key" placeholder="Nhập Client Key YesCaptcha...">
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Proxy -->
+          <div class="tab-content" id="tab-proxy">
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label for="PROXY_LIST">Danh Sách Proxy / File proxies.txt</label>
+                <textarea id="PROXY_LIST" name="proxy" rows="3" placeholder="Định dạng: 127.0.0.1:8080 hoặc 1.2.3.4:8080:user:pass (mỗi proxy 1 dòng)"></textarea>
+              </div>
+
+              <div class="form-group span-2">
+                <label for="PROXY_ROTATE_URL">API URL Xoay IP (TMProxy, TinSoft, WWProxy,...)</label>
+                <input type="text" id="PROXY_ROTATE_URL" name="proxy_rotate_url" placeholder="https://api.tmproxy.com/api/get-current-proxy?api_key=xxx">
+              </div>
+
+              <div class="form-group">
+                <label for="PROXY_CHANGE_INTERVAL">Chu kỳ xoay IP (số request)</label>
+                <input type="number" id="PROXY_CHANGE_INTERVAL" name="proxy_change_interval" placeholder="Ví dụ: 10 (0 = tắt)">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" id="btnSaveConfig" class="btn btn-secondary">
+              💾 Lưu Cấu Hình
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Log Terminal & Results View -->
+      <div class="right-panel">
+        <!-- Terminal Log Console -->
+        <div class="console-card card">
+          <div class="console-header">
+            <div class="console-title">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span>Terminal Log Output</span>
+            </div>
+            <div class="console-controls">
+              <button id="btnClearLog" title="Xóa log">🗑️ Clear</button>
+              <button id="btnCopyLog" title="Sao chép log">📋 Copy</button>
+            </div>
+          </div>
+          <div class="console-body" id="logConsole">
+            <div class="log-line system">[SYSTEM] Sẵn sàng. Nhấn "Khởi Chạy" để bắt đầu tra cứu.</div>
+          </div>
+        </div>
+
+        <!-- Results & Failed Table -->
+        <div class="table-card card">
+          <div class="table-header">
+            <div class="table-tabs">
+              <button class="table-tab-btn active" data-table="table-failed">⚠️ SBD Lỗi (<span id="failedCount">0</span>)</button>
+              <button class="table-tab-btn" data-table="table-raw">📋 Nhật Ký Điểm</button>
+            </div>
+            <button id="btnRefreshResults" class="btn-sm">🔄 Tải lại</button>
+          </div>
+
+          <div class="table-body">
+            <!-- Table Failed -->
+            <div class="table-content active" id="table-failed">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Số Báo Danh</th>
+                      <th>Chi Tiết Lỗi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="failedTableBody">
+                    <tr><td colspan="2" class="empty-msg">Chưa có dữ liệu SBD lỗi.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Table Raw -->
+            <div class="table-content" id="table-raw">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Dòng</th>
+                      <th>SBD</th>
+                      <th>Điểm Đã Tách</th>
+                      <th>Raw Text</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rawTableBody">
+                    <tr><td colspan="4" class="empty-msg">Chưa có dữ liệu nhật ký.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
