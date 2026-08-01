@@ -10,7 +10,7 @@
 
 ## 🌟 Giới Thiệu (Overview)
 
-Dự án mã nguồn mở **Multi-Province THPT 2026 Score Lookup System** giải quyết bài toán tự động hóa tra cứu điểm thi THPT quy mô lớn cho **tất cả các tỉnh thành trên cả nước**. Hệ thống hỗ trợ thay đổi URL trang tra cứu linh hoạt, kết hợp giữa **Giao diện Web UI Điều khiển Hiện Đại**, **Trí Tuệ Nhân Tạo AI OCR Cục Bộ (Miễn Phí 100%)**, **Hệ thống Xoay IP Proxy**, và **Xử lý Đa luồng (Multithreading)** cho phép tra cứu hàng trăm số báo danh (SBD) và đồng bộ trực tiếp lên Google Sheets chỉ trong vài chục giây.
+Dự án mã nguồn mở **Multi-Province THPT 2026 Score Lookup System** giải quyết bài toán tự động hóa tra cứu điểm thi THPT quy mô lớn cho tất cả mọi người khi có danh sách tên + sbd. Hệ thống hỗ trợ thay đổi URL trang tra cứu linh hoạt, kết hợp giữa **Giao diện Web UI Điều khiển Hiện Đại**,  OCR Cục Bộ (Miễn Phí 100%)**, **Hệ thống Xoay IP Proxy**, và **Xử lý Đa luồng (Multithreading)** cho phép tra cứu hàng trăm số báo danh (SBD) và đồng bộ trực tiếp lên Google Sheets chỉ trong vài chục giây.
 
 ---
 
