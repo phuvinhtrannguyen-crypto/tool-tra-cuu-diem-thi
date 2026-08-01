@@ -1,4 +1,4 @@
-# 🎓 Multi-Province THPT 2026 Score Lookup & Automation System
+# 🎓 Multi-Province THPT  Score Lookup & Automation System
 > **Hệ Thống Tra Cứu Điểm Thi THPT Tự Động Hóa Đa Tỉnh Thành (Web Dashboard + AI OCR CAPTCHA + Proxy Manager + Multithreading)**
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
