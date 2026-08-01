@@ -1,5 +1,5 @@
-# 🎓 Tay Ninh THPT 2026 Score Lookup & Automation System
-> **Hệ Thống Tra Cứu Điểm Thi THPT Tự Động Hóa (Web Dashboard + AI OCR CAPTCHA + Proxy Manager + Multithreading)**
+# 🎓 Multi-Province THPT 2026 Score Lookup & Automation System
+> **Hệ Thống Tra Cứu Điểm Thi THPT Tự Động Hóa Đa Tỉnh Thành (Web Dashboard + AI OCR CAPTCHA + Proxy Manager + Multithreading)**
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Framework](https://img.shields.io/badge/framework-Flask%20%7C%20gspread-indigo.svg)](https://flask.palletsprojects.com/)
@@ -10,7 +10,7 @@
 
 ## 🌟 Giới Thiệu (Overview)
 
-Dự án mã nguồn mở **Tay Ninh THPT 2026 Score Lookup System** giải quyết bài toán tự động hóa tra cứu điểm thi THPT quy mô lớn. Hệ thống kết hợp giữa **Giao diện Web UI Điều khiển Hiện Đại**, **Trí Tuệ Nhân Tạo AI OCR Cục Bộ (Miễn Phí 100%)**, **Hệ thống Xoay IP Proxy**, và **Xử lý Đa luồng (Multithreading)** cho phép tra cứu hàng trăm số báo danh (SBD) và đồng bộ trực tiếp lên Google Sheets chỉ trong vài chục giây.
+Dự án mã nguồn mở **Multi-Province THPT 2026 Score Lookup System** giải quyết bài toán tự động hóa tra cứu điểm thi THPT quy mô lớn cho **tất cả các tỉnh thành trên cả nước**. Hệ thống hỗ trợ thay đổi URL trang tra cứu linh hoạt, kết hợp giữa **Giao diện Web UI Điều khiển Hiện Đại**, **Trí Tuệ Nhân Tạo AI OCR Cục Bộ (Miễn Phí 100%)**, **Hệ thống Xoay IP Proxy**, và **Xử lý Đa luồng (Multithreading)** cho phép tra cứu hàng trăm số báo danh (SBD) và đồng bộ trực tiếp lên Google Sheets chỉ trong vài chục giây.
 
 ---
 

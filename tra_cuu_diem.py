@@ -28,7 +28,7 @@ from proxy_manager import ProxyManager
 
 
 DEFAULT_SHEET_ID = ""
-DEFAULT_LOOKUP_URL = "https://tracuudiem2026.tayninh.edu.vn"
+DEFAULT_LOOKUP_URL = ""
 BAOCHINHPHU_API_URL = "https://hotroapi.baochinhphu.vn/api-timdiemthi"
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -935,6 +935,10 @@ def main() -> int:
     session = make_session(verify_tls=not args.allow_insecure_ssl)
     if proxy_manager.has_proxy():
         proxy_manager.apply_to_session(session)
+
+    if not args.lookup_url and provider not in ("baochinhphu", "manual"):
+        print("Loi: Vui long cung cap Trang Tra Cuu Tinh (--lookup-url hoac bien LOOKUP_URL trong .env/Web UI).", file=sys.stderr)
+        return 2
 
     try:
         check_lookup_site(session, args.lookup_url)
